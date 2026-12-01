@@ -10,16 +10,25 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@portabletext/block-tools": "^6.0.9",
+    "@sanity/client": "^8.17.0",
+    "@sanity/preview-url-secret": "^4.1.4",
+    "jsdom": "^29.1.1",
+    "playwright": "^1.63.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "sanity": "^6.9.2",
+    "sanity-plugin-iframe-pane": "^5.0.33",
     "styled-components": "^6.1.16"
   },
   "devDependencies": {
+    "@types/jsdom": "^30.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "typescript": "^5.8.3",
     "vitest": "^3.2.4"
   },
-  "engines": {"node": ">=22.0.0"}
+  "engines": {
+    "node": ">=22.0.0"
+  }
 }

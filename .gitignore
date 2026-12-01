@@ -4,3 +4,6 @@ dist
 .env
 .vercel
 coverage
+
+.vercel
+.env*

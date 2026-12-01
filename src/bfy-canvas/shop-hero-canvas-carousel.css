@@ -1,0 +1,86 @@
+/* 商店幻燈片（畫布）：與前台 ShopHeroCarousel 同一套版面。
+ * 圖層：背景圖 z0（點擊換圖）→ 疊色 z1（不吃點擊）→ 文字／商品卡 z2（可編輯、可點商品圖換圖）→ 箭頭／暫停 z4–5。
+ * 內容層本身不攔點擊，空白處的點擊會落到背景圖。
+ * 字級／顏色：下方 px 只是預設值，皆無 !important。右欄對單一欄位設的樣式是 inline style，一定蓋過這些預設；
+ * 整個幻燈片的「字級」寫到 --bfy-size，主標吃這個變數（與前台 ShopHeroCarousel.astro 相同）。 */
+.bfy-live__copy > *, .bfy-live__card { pointer-events: auto; }
+.bfy-live { font-family: var(--bfy-font-sans, "Noto Sans TC", sans-serif); color: #fff; }
+.bfy-live__bar { display: block; text-align: center; font-size: 12px; letter-spacing: .14em; padding: 10px 16px; background: #fff8ed; color: #8a7560; }
+.bfy-live__frame { position: relative; overflow: hidden; border-radius: 28px; background: #1c1917; min-height: 520px; aspect-ratio: 16/9; }
+.bfy-live__stage { position: absolute; inset: 0; }
+.bfy-live__bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; }
+.bfy-live__bg > img { display: block; width: 100%; height: 100%; object-fit: cover; animation: bfy-live-ken 18s linear forwards; }
+.bfy-live__bg--empty { background: #2b221a; }
+.bfy-live__shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.bfy-live__content { position: relative; z-index: 2; pointer-events: none; display: flex; height: 100%; padding: 36px 56px 48px; gap: 24px; box-sizing: border-box; }
+.bfy-live__copy { width: 42%; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.bfy-live__cards { width: 58%; display: flex; align-items: center; gap: 16px; }
+.bfy-live__badge { display: inline-block; width: fit-content; background: #fff; color: #5a3d25; font-size: 11px; letter-spacing: .12em; padding: 6px 12px; border-radius: 999px; font-weight: 700; animation: bfy-live-up .7s cubic-bezier(.16,1,.3,1) both; }
+.bfy-live__eyebrow { color: rgba(255,255,255,.72); font-size: 11px; letter-spacing: .18em; animation: bfy-live-up .7s .08s cubic-bezier(.16,1,.3,1) both; }
+.bfy-live__title { margin: 0; white-space: pre-line; font-family: var(--bfy-font-serif, "Noto Serif TC", serif); font-size: var(--bfy-size, 42px); line-height: 1.1; font-weight: 600; animation: bfy-live-up .7s .12s cubic-bezier(.16,1,.3,1) both; }
+.bfy-live__sub { margin: 0; white-space: pre-line; color: rgba(255,255,255,.84); font-size: 14px; line-height: 1.7; animation: bfy-live-up .7s .18s cubic-bezier(.16,1,.3,1) both; }
+.bfy-live__cta { display: inline-block; width: fit-content; background: #fff; color: #2b221a; border-radius: 999px; padding: 10px 18px; font-size: 13px; font-weight: 700; animation: bfy-live-up .7s .24s cubic-bezier(.16,1,.3,1) both; }
+.bfy-live__card { position: relative; flex: 1; min-width: 0; background: rgba(255,255,255,.92); color: #2b221a; border-radius: 20px; overflow: hidden; backdrop-filter: blur(12px); box-shadow: 0 8px 24px rgba(0,0,0,.12); animation: bfy-live-up .7s cubic-bezier(.16,1,.3,1) both; }
+.bfy-live__photo { position: relative; aspect-ratio: 4/3; background: #eee; }
+.bfy-live__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.bfy-live__tag { position: absolute; z-index: 1; left: 10px; top: 10px; background: #2b221a; color: #fff; font-size: 10px; padding: 4px 8px; border-radius: 999px; }
+.bfy-live__name { display: block; padding: 12px 14px 0; font-size: 13px; font-weight: 700; }
+.bfy-live__spec { display: block; margin: 4px 14px 0; font-size: 11px; color: #8a7560; }
+.bfy-live__price { display: block; padding: 8px 14px 14px; font-size: 14px; }
+.bfy-live__arrow { position: absolute; top: 50%; z-index: 4; width: 42px; height: 42px; border-radius: 999px; transform: translateY(-50%); cursor: pointer; border: 1px solid rgba(0,0,0,.05); backdrop-filter: blur(12px); font-size: 22px; }
+.bfy-live__arrow--prev { left: 14px; background: rgba(255,255,255,.75); color: #2b221a; }
+.bfy-live__arrow--next { right: 14px; background: #2b221a; color: #fff; }
+.bfy-live__pause { position: absolute; right: 16px; bottom: 10px; z-index: 5; width: 36px; height: 36px; border-radius: 999px; border: 1px solid rgba(0,0,0,.05); background: rgba(255,255,255,.75); color: #2b221a; backdrop-filter: blur(12px); cursor: pointer; }
+.bfy-live__progress { position: absolute; left: 28px; right: 64px; bottom: 26px; z-index: 4; height: 2px; background: rgba(255,255,255,.35); }
+.bfy-live__progress i { display: block; height: 100%; background: #fff; }
+.bfy-live__progress span { position: absolute; top: 50%; width: 8px; height: 8px; border-radius: 999px; background: #fff; transform: translateY(-50%); }
+/* 空白欄位：灰色提示。標籤類（徽章／商品標籤）空白時完全不佔畫面，滑過或編輯時才出現淡淡的「＋ 標籤」 */
+.bfy-live [data-canvas-editable='true'][data-placeholder]:empty::before { color: rgba(255,255,255,.55); }
+.bfy-live .bfy-live__card [data-canvas-editable='true'][data-placeholder]:empty::before,
+.bfy-live .bfy-live__bar[data-placeholder]:empty::before,
+.bfy-live .bfy-live__cta[data-placeholder]:empty::before { color: #a8a29e; }
+.bfy-live .bfy-live__tag:empty, .bfy-live .bfy-live__badge:empty { background: transparent; padding: 4px 8px; min-width: 48px; min-height: 12px; }
+.bfy-live .bfy-live__tag[data-placeholder]:empty::before, .bfy-live .bfy-live__badge[data-placeholder]:empty::before { content: none; }
+.bfy-live .bfy-live__card:hover .bfy-live__tag:empty, .bfy-live .bfy-live__tag:empty:focus,
+.bfy-live .bfy-live__copy:hover .bfy-live__badge:empty, .bfy-live .bfy-live__badge:empty:focus { outline: 1px dashed rgba(255,255,255,.7); background: rgba(43,34,26,.35); }
+.bfy-live .bfy-live__card:hover .bfy-live__tag[data-placeholder]:empty::before, .bfy-live .bfy-live__tag[data-placeholder]:empty:focus::before,
+.bfy-live .bfy-live__copy:hover .bfy-live__badge[data-placeholder]:empty::before, .bfy-live .bfy-live__badge[data-placeholder]:empty:focus::before { content: attr(data-placeholder); color: rgba(255,255,255,.8); }
+/* 就地改連結：點 CTA 或商品卡時出現在它正下方，不必到右欄 */
+.bfy-live__cta-wrap { display: flex; flex-direction: column; gap: 6px; width: fit-content; }
+.bfy-live__link { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 10px; background: #fff; color: #2b221a; box-shadow: 0 6px 18px rgba(0,0,0,.18); font-size: 12px; }
+.bfy-live__card .bfy-live__link { margin: 0 10px 10px; box-shadow: none; border: 1px solid #e4d7c8; }
+.bfy-live__link input { flex: 1; min-width: 180px; border: 0; outline: none; background: transparent; font: inherit; color: inherit; }
+.bfy-live__card .bfy-live__link input { min-width: 0; }
+.bfy-live__card.is-linking { outline: 2px solid #3b82f6; outline-offset: 2px; }
+/* 新增商品卡／幻燈片、換張秒數：都在畫布上，滑過輪播才浮現 */
+.bfy-live__add-card { flex: 0 0 96px; align-self: stretch; pointer-events: auto; border: 1.5px dashed rgba(255,255,255,.65); border-radius: 20px; background: rgba(255,255,255,.12); color: #fff; font: inherit; font-size: 13px; cursor: pointer; opacity: 0; transition: opacity .15s; }
+.bfy-live__corner { position: absolute; top: 14px; right: 16px; z-index: 5; display: flex; gap: 6px; align-items: center; opacity: 0; transition: opacity .15s; }
+.bfy-live__frame:hover .bfy-live__add-card, .bfy-live__frame:hover .bfy-live__corner, .bfy-live__corner:focus-within { opacity: 1; }
+.bfy-live__count, .bfy-live__chip { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 12px; border-radius: 999px; border: 0; background: rgba(255,255,255,.88); color: #2b221a; font: inherit; font-size: 12px; backdrop-filter: blur(12px); }
+.bfy-live__count { background: rgba(43,34,26,.55); color: #fff; }
+.bfy-live__chip { cursor: pointer; }
+.bfy-live__chip:disabled { cursor: not-allowed; opacity: .45; }
+.bfy-live__chip--danger { color: #a3261b; }
+.bfy-live__corner:has(.bfy-live__confirm) { opacity: 1; }
+.bfy-live__confirm { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; background: rgba(255,255,255,.96); color: #2b221a; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.bfy-live__confirm--slide { height: 30px; padding: 0 6px 0 12px; }
+.bfy-live__confirm--card { position: absolute; left: 8px; right: 8px; top: 8px; z-index: 3; justify-content: center; flex-wrap: wrap; padding: 8px; border-radius: 12px; }
+.bfy-live__confirm-yes, .bfy-live__confirm-no { height: 24px; padding: 0 10px; border: 0; border-radius: 999px; font: inherit; font-size: 12px; cursor: pointer; }
+.bfy-live__confirm-yes { background: #a3261b; color: #fff; }
+.bfy-live__confirm-no { background: #efe8df; color: #2b221a; }
+.bfy-live__remove-card { position: absolute; top: 6px; right: 6px; z-index: 2; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: rgba(43,34,26,.72); color: #fff; font-size: 15px; line-height: 24px; text-align: center; cursor: pointer; opacity: 0; transition: opacity .15s; }
+.bfy-live__card:hover .bfy-live__remove-card, .bfy-live__remove-card:focus-visible { opacity: 1; }
+.bfy-live__remove-card:disabled { cursor: not-allowed; opacity: 0; }
+.bfy-live__card:hover .bfy-live__remove-card:disabled { opacity: .35; }
+.bfy-live__interval input { width: 44px; border: 0; border-bottom: 1px dashed #8a7560; background: transparent; font: inherit; text-align: center; color: inherit; outline: none; }
+@keyframes bfy-live-ken { from { transform: scale(1); } to { transform: scale(1.12) translate(-1.5%, 1%); } }
+@keyframes bfy-live-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (max-width: 768px) {
+  .bfy-live__frame { aspect-ratio: auto; min-height: 0; }
+  .bfy-live__content { flex-direction: column; padding: 24px 20px 36px; }
+  .bfy-live__copy, .bfy-live__cards { width: 100%; }
+  .bfy-live__copy { padding: 0 36px; }
+  .bfy-live__cards { overflow-x: auto; scroll-snap-type: x mandatory; }
+  .bfy-live__card { flex: 0 0 78%; scroll-snap-align: start; }
+  .bfy-live__title { font-size: var(--bfy-size, 32px); }
+}
